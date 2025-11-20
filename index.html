@@ -16,12 +16,30 @@
         min-height: 100vh;
         background: linear-gradient(135deg, #fff7ed, #fee2e2);
         color: #1f2933;
+        transition: background 0.25s ease, color 0.25s ease;
       }
 
       .page {
         max-width: 900px;
         margin: 0 auto;
         padding: 1.5rem 1.25rem 3rem;
+      }
+
+      .theme-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        border: 1px solid #cbd5e1;
+        background: #ffffffcc;
+        font-size: 0.8rem;
+        color: #334155;
+        cursor: pointer;
+      }
+
+      .theme-toggle span {
+        font-size: 0.9rem;
       }
 
       header {
@@ -251,6 +269,69 @@
         color: #94a3b8;
       }
 
+      /* Dark mode */
+      body.dark-mode {
+        background: radial-gradient(circle at top, #020617, #0b1120);
+        color: #e5e7eb;
+      }
+
+      body.dark-mode .page {
+        color: #e5e7eb;
+      }
+
+      body.dark-mode .badge {
+        background: #022c22;
+        color: #a7f3d0;
+      }
+
+      body.dark-mode .logo-circle {
+        background: radial-gradient(circle at 30% 30%, #fecaca, #b91c1c);
+        color: #fee2e2;
+        box-shadow: 0 8px 18px rgba(248, 113, 113, 0.4);
+      }
+
+      body.dark-mode .hero-card,
+      body.dark-mode .product-card,
+      body.dark-mode .reason {
+        background: #020617ee;
+        border-color: #1f2937;
+      }
+
+      body.dark-mode .reason {
+        border-style: solid;
+      }
+
+      body.dark-mode .testimonial {
+        background: linear-gradient(135deg, #0f172a, #111827);
+        color: #fefce8;
+      }
+
+      body.dark-mode .section-subtitle,
+      body.dark-mode .contact p {
+        color: #9ca3af;
+      }
+
+      body.dark-mode .btn-secondary,
+      body.dark-mode .theme-toggle {
+        background: #020617cc;
+        border-color: #1f2937;
+        color: #e5e7eb;
+      }
+
+      body.dark-mode .tag {
+        background: #020617;
+        border-color: #1f2937;
+        color: #f9fafb;
+      }
+
+      body.dark-mode .btn-primary {
+        box-shadow: 0 10px 22px rgba(15, 23, 42, 0.8);
+      }
+
+      body.dark-mode footer {
+        color: #6b7280;
+      }
+
       @media (max-width: 800px) {
         .hero {
           grid-template-columns: minmax(0, 1fr);
@@ -279,23 +360,29 @@
     <div class="page">
       <header>
         <div class="logo">
-          <div class="logo-circle">K</div>
-          <div class="logo-text">Kuekoya</div>
+          <div class="logo-circle">KH</div>
+          <div class="logo-text">Koyahana</div>
         </div>
-        <div class="badge">Contoh web untuk belajar jualan kue koya</div>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <button class="theme-toggle" id="themeToggle" type="button">
+            <span aria-hidden="true">🌞</span>
+            <span id="themeToggleText">Mode terang</span>
+          </button>
+          <div class="badge">Kue Koya Spiritual</div>
+        </div>
       </header>
 
       <main>
         <section class="hero">
           <div>
             <h1>
-              Belajar bikin web jualan
-              <span>kue koya</span>
-              sederhana
+              Jualan
+              <span>Kue Koya</span>
+Spiritual Premium
             </h1>
             <p>
-              Ini contoh landing page sederhana untuk dagang kue koya. Cocok
-              buat latihan HTML & CSS sambil bayangin punya bisnis sendiri.
+              Nikmati Kue Koya Spiritual dengan rasa gurih manis yang lembut,
+              cocok untuk teman ngopi, arisan, sampai hampers spesial.
             </p>
 
             <div class="hero-actions">
@@ -305,39 +392,39 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Coba tombol WhatsApp
+                Pesan via WhatsApp
                 <span>➜</span>
               </a>
               <a href="#produk" class="btn-secondary">Lihat daftar kue</a>
             </div>
 
             <div class="hero-note">
-              * Nomor & harga cuma contoh. Silakan ubah sesuai kebutuhan.
+              * Nomor & harga asli untuk pemesanan Kue Koya Spiritual.
             </div>
           </div>
 
           <aside class="hero-card">
-            <div class="hero-card-title">Paket Belajar "Koya Starter"</div>
+            <div class="hero-card-title">Paket Spesial "Koya Spiritual"</div>
             <div class="hero-card-sub">
-              1 toples koya + 1 halaman web sederhana seperti ini.
+              1 toples Kue Koya Spiritual ukuran besar, renyah dan wangi.
             </div>
             <div class="hero-price">Rp45.000</div>
             <div style="font-size: 0.8rem; color: #6b7280;">
-              Cocok buat simulasi jualan online.
+              Cocok untuk stok camilan di rumah atau bingkisan manis.
             </div>
             <div class="hero-tags">
-              <span class="tag">HTML dasar</span>
-              <span class="tag">CSS layout</span>
-              <span class="tag">Tombol WhatsApp</span>
+              <span class="tag">Renyah & lembut</span>
+              <span class="tag">Tanpa pengawet</span>
+              <span class="tag">Siap kirim</span>
             </div>
           </aside>
         </section>
 
         <section id="produk">
-          <h2>Daftar Kue Koya (contoh)</h2>
+          <h2>Daftar Kue Koya Spiritual</h2>
           <p class="section-subtitle">
-            Di bawah ini cuma contoh produk. Bagian ini bisa kamu edit, tambah,
-            atau hapus untuk latihan.
+            Pilih varian Kue Koya Spiritual favoritmu. Semua dibuat dengan
+            resep keluarga dan bahan pilihan.
           </p>
 
           <div class="products">
@@ -362,52 +449,52 @@
         </section>
 
         <section>
-          <h2>Kenapa bagian ini penting?</h2>
+          <h2>Kenapa harus Kue Koya Spiritual?</h2>
           <p class="section-subtitle">
-            Bagian ini menjelaskan alasan kenapa orang harus beli. Di sini
-            kita pakai untuk belajar copywriting sederhana.
+            Beberapa alasan kenapa banyak pelanggan jatuh cinta dengan Kue
+            Koya Spiritual.
           </p>
 
           <div class="reasons">
             <div class="reason">
-              <div class="reason-title">Bahan contoh</div>
+              <div class="reason-title">Bahan berkualitas</div>
               <p>
-                Kamu bisa mengganti teks ini dengan keunggulan asli bisnis
-                kamu, misalnya: tanpa pengawet, dibuat setiap hari, dsb.
+                Dibuat dari bahan pilihan dan diolah dengan hati-hati, sehingga
+                rasanya konsisten enak di setiap gigitan.
               </p>
             </div>
             <div class="reason">
-              <div class="reason-title">Layout latihan</div>
+              <div class="reason-title">Rasa yang nagih</div>
               <p>
-                Coba ubah jumlah kolom, warna, atau ukuran huruf untuk lihat
-                efek CSS secara langsung.
+                Perpaduan gurih dan manis yang seimbang, cocok untuk semua
+                usia, dari anak-anak sampai orang tua.
               </p>
             </div>
             <div class="reason">
               <div class="reason-title">Responsive</div>
               <p>
-                Kecilkan lebar jendela browser untuk lihat tampilan di HP.
-                Ini contoh sederhana responsive design.
+                Pesan lewat WhatsApp, dan kami siap kirim ke rumahmu (syarat &
+                ketentuan pengiriman berlaku).
               </p>
             </div>
           </div>
         </section>
 
         <section>
-          <h2>Contoh testimoni</h2>
+          <h2>Testimoni Pelanggan</h2>
           <div class="testimonial">
-            “Awalnya cuma iseng bikin web latihan, lama-lama beneran dipakai
-            buat jualan kue koya ke tetangga dan teman kantor.”
+            “Awalnya cuma coba satu toples, sekarang hampir tiap acara keluarga
+            pasti pesan Kue Koya Spiritual karena semua suka rasanya.”
             <br />
-            <small>- Contoh Pelanggan, Dunia Belajar</small>
+            <small>- Rina, Pelanggan Setia</small>
           </div>
         </section>
 
         <section class="contact">
-          <h2>Kontak (contoh)</h2>
+          <h2>Kontak & Pemesanan</h2>
           <p>
-            Tombol di bawah mengarah ke nomor contoh. Kamu bisa ganti nomor
-            WhatsApp-mu di bagian <code>href</code> pada tombol ini.
+            Pesan langsung lewat WhatsApp dengan klik tombol di bawah. Tanyakan
+            stok dan varian rasa yang tersedia hari ini.
           </p>
           <a
             href="https://wa.me/6281234567890"
@@ -415,15 +502,50 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            Ubah aku jadi nomor aslimu
+            Pesan Kue Koya Spiritual Sekarang
           </a>
         </section>
       </main>
 
       <footer>
-        Halaman ini hanya untuk latihan. Silakan bebas diutak-atik.
+        Terima kasih sudah berkunjung ke Kue Koya Spiritual. Ditunggu pesanannya!
       </footer>
     </div>
+    <script>
+      (function () {
+        const storageKey = "kuekoya-theme";
+        const prefersDark = window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+        const saved = localStorage.getItem(storageKey);
+        const isDark = saved === "dark" || (!saved && prefersDark);
+
+        if (isDark) {
+          document.body.classList.add("dark-mode");
+        }
+
+        function updateToggleLabel() {
+          const btn = document.getElementById("themeToggle");
+          const text = document.getElementById("themeToggleText");
+          if (!btn || !text) return;
+          const dark = document.body.classList.contains("dark-mode");
+          text.textContent = dark ? "Mode gelap" : "Mode terang";
+          btn.firstElementChild.textContent = dark ? "🌙" : "🌞";
+        }
+
+        window.addEventListener("DOMContentLoaded", function () {
+          const toggle = document.getElementById("themeToggle");
+          if (!toggle) return;
+
+          updateToggleLabel();
+
+          toggle.addEventListener("click", function () {
+            const darkNow = document.body.classList.toggle("dark-mode");
+            localStorage.setItem(storageKey, darkNow ? "dark" : "light");
+            updateToggleLabel();
+          });
+        });
+      })();
+    </script>
   </body>
 </html>
-
