@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kuekoya - Kue Koya Biji Spiritual</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #fff7ed, #fee2e2);
+        color: #1f2933;
+      }
+
+      .page {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 1.5rem 1.25rem 3rem;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .logo-circle {
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        background: radial-gradient(circle at 30% 30%, #fed7aa, #f97316);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        color: #7c2d12;
+        box-shadow: 0 8px 18px rgba(249, 115, 22, 0.4);
+      }
+
+      .logo-text {
+        font-weight: 700;
+      }
+
+      .badge {
+        padding: 0.3rem 0.75rem;
+        border-radius: 999px;
+        background: #ecfeff;
+        color: #155e75;
+        font-size: 0.8rem;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: 1.75rem;
+        align-items: center;
+        margin-bottom: 2.5rem;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 4vw, 2.5rem);
+        line-height: 1.15;
+        margin-bottom: 0.75rem;
+      }
+
+      h1 span {
+        color: #f97316;
+      }
+
+      .hero p {
+        font-size: 0.98rem;
+        color: #4b5563;
+        margin-bottom: 1.25rem;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #f97316, #ea580c);
+        color: #fefce8;
+        padding: 0.7rem 1.4rem;
+        border-radius: 999px;
+        border: none;
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        box-shadow: 0 10px 22px rgba(248, 113, 22, 0.5);
+      }
+
+      .btn-secondary {
+        padding: 0.7rem 1.1rem;
+        border-radius: 999px;
+        border: 1px solid #cbd5e1;
+        background: #ffffffcc;
+        font-size: 0.9rem;
+        text-decoration: none;
+        color: #334155;
+      }
+
+      .hero-note {
+        font-size: 0.8rem;
+        color: #6b7280;
+      }
+
+      .hero-card {
+        background: #ffffffdd;
+        border-radius: 1.25rem;
+        padding: 1.2rem 1.1rem;
+        box-shadow: 0 16px 40px rgba(15, 23, 42, 0.15);
+      }
+
+      .hero-card-title {
+        font-weight: 700;
+        margin-bottom: 0.35rem;
+      }
+
+      .hero-card-sub {
+        font-size: 0.8rem;
+        color: #6b7280;
+        margin-bottom: 0.5rem;
+      }
+
+      .hero-price {
+        font-weight: 700;
+        color: #b91c1c;
+        margin-bottom: 0.2rem;
+      }
+
+      .hero-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+        margin-top: 0.5rem;
+        font-size: 0.7rem;
+      }
+
+      .tag {
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+        border: 1px solid #e5e7eb;
+        background: #f9fafb;
+      }
+
+      h2 {
+        font-size: 1.3rem;
+        margin-bottom: 0.3rem;
+      }
+
+      .section-subtitle {
+        font-size: 0.9rem;
+        color: #6b7280;
+        margin-bottom: 1.1rem;
+      }
+
+      .products {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .product-card {
+        background: #ffffffee;
+        border-radius: 0.9rem;
+        padding: 0.9rem;
+        border: 1px solid #e5e7eb;
+        font-size: 0.85rem;
+      }
+
+      .product-name {
+        font-weight: 700;
+        margin-bottom: 0.2rem;
+      }
+
+      .product-price {
+        color: #b91c1c;
+        font-weight: 700;
+        margin-top: 0.3rem;
+      }
+
+      .reasons {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .reason {
+        background: #ffffffee;
+        border-radius: 0.9rem;
+        padding: 0.9rem;
+        border: 1px dashed #e5e7eb;
+        font-size: 0.85rem;
+      }
+
+      .reason-title {
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+      }
+
+      .testimonial {
+        background: linear-gradient(135deg, #f97316, #ea580c);
+        color: #fefce8;
+        border-radius: 1rem;
+        padding: 1rem 1.1rem;
+        margin-bottom: 2rem;
+        font-size: 0.9rem;
+      }
+
+      .testimonial small {
+        font-size: 0.75rem;
+        opacity: 0.9;
+      }
+
+      .contact {
+        text-align: center;
+        margin-top: 1.5rem;
+      }
+
+      .contact p {
+        font-size: 0.9rem;
+        color: #4b5563;
+        margin-bottom: 0.9rem;
+      }
+
+      footer {
+        margin-top: 2.5rem;
+        text-align: center;
+        font-size: 0.75rem;
+        color: #94a3b8;
+      }
+
+      @media (max-width: 800px) {
+        .hero {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .products,
+        .reasons {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 540px) {
+        .products,
+        .reasons {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="logo">
+          <div class="logo-circle">K</div>
+          <div class="logo-text">Kuekoya</div>
+        </div>
+        <div class="badge">Contoh web untuk belajar jualan kue koya</div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div>
+            <h1>
+              Belajar bikin web jualan
+              <span>kue koya</span>
+              sederhana
+            </h1>
+            <p>
+              Ini contoh landing page sederhana untuk dagang kue koya. Cocok
+              buat latihan HTML & CSS sambil bayangin punya bisnis sendiri.
+            </p>
+
+            <div class="hero-actions">
+              <a
+                href="https://wa.me/6281234567890"
+                class="btn-primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Coba tombol WhatsApp
+                <span>➜</span>
+              </a>
+              <a href="#produk" class="btn-secondary">Lihat daftar kue</a>
+            </div>
+
+            <div class="hero-note">
+              * Nomor & harga cuma contoh. Silakan ubah sesuai kebutuhan.
+            </div>
+          </div>
+
+          <aside class="hero-card">
+            <div class="hero-card-title">Paket Belajar "Koya Starter"</div>
+            <div class="hero-card-sub">
+              1 toples koya + 1 halaman web sederhana seperti ini.
+            </div>
+            <div class="hero-price">Rp45.000</div>
+            <div style="font-size: 0.8rem; color: #6b7280;">
+              Cocok buat simulasi jualan online.
+            </div>
+            <div class="hero-tags">
+              <span class="tag">HTML dasar</span>
+              <span class="tag">CSS layout</span>
+              <span class="tag">Tombol WhatsApp</span>
+            </div>
+          </aside>
+        </section>
+
+        <section id="produk">
+          <h2>Daftar Kue Koya (contoh)</h2>
+          <p class="section-subtitle">
+            Di bawah ini cuma contoh produk. Bagian ini bisa kamu edit, tambah,
+            atau hapus untuk latihan.
+          </p>
+
+          <div class="products">
+            <article class="product-card">
+              <div class="product-name">Koya Original</div>
+              <p>Rasa klasik gurih manis, renyah dan ringan.</p>
+              <div class="product-price">Rp35.000 / toples</div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-name">Koya Coklat</div>
+              <p>Dengan taburan coklat manis untuk pecinta coklat.</p>
+              <div class="product-price">Rp38.000 / toples</div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-name">Koya Keju</div>
+              <p>Gurih keju, cocok buat yang kurang suka terlalu manis.</p>
+              <div class="product-price">Rp40.000 / toples</div>
+            </article>
+          </div>
+        </section>
+
+        <section>
+          <h2>Kenapa bagian ini penting?</h2>
+          <p class="section-subtitle">
+            Bagian ini menjelaskan alasan kenapa orang harus beli. Di sini
+            kita pakai untuk belajar copywriting sederhana.
+          </p>
+
+          <div class="reasons">
+            <div class="reason">
+              <div class="reason-title">Bahan contoh</div>
+              <p>
+                Kamu bisa mengganti teks ini dengan keunggulan asli bisnis
+                kamu, misalnya: tanpa pengawet, dibuat setiap hari, dsb.
+              </p>
+            </div>
+            <div class="reason">
+              <div class="reason-title">Layout latihan</div>
+              <p>
+                Coba ubah jumlah kolom, warna, atau ukuran huruf untuk lihat
+                efek CSS secara langsung.
+              </p>
+            </div>
+            <div class="reason">
+              <div class="reason-title">Responsive</div>
+              <p>
+                Kecilkan lebar jendela browser untuk lihat tampilan di HP.
+                Ini contoh sederhana responsive design.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Contoh testimoni</h2>
+          <div class="testimonial">
+            “Awalnya cuma iseng bikin web latihan, lama-lama beneran dipakai
+            buat jualan kue koya ke tetangga dan teman kantor.”
+            <br />
+            <small>- Contoh Pelanggan, Dunia Belajar</small>
+          </div>
+        </section>
+
+        <section class="contact">
+          <h2>Kontak (contoh)</h2>
+          <p>
+            Tombol di bawah mengarah ke nomor contoh. Kamu bisa ganti nomor
+            WhatsApp-mu di bagian <code>href</code> pada tombol ini.
+          </p>
+          <a
+            href="https://wa.me/6281234567890"
+            class="btn-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ubah aku jadi nomor aslimu
+          </a>
+        </section>
+      </main>
+
+      <footer>
+        Halaman ini hanya untuk latihan. Silakan bebas diutak-atik.
+      </footer>
+    </div>
+  </body>
+</html>
+
